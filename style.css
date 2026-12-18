@@ -1,4 +1,27 @@
- * {
+/* Fonts (self-hosted, no Google) */
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/inter-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/inter-600.woff2') format('woff2');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('fonts/space-grotesk-600.woff2') format('woff2');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -217,31 +240,35 @@
 }
 
 .hero-text h1 {
-  font-size: 3.5rem;
-  margin-bottom: 15px;
-  filter: drop-shadow(0px 0px 7px black);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 4rem;
+  font-weight: 600;
+  line-height: 1.08;
+  max-width: 860px;
+  margin: 0 auto 18px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
 }
-
-.hero-text p {
-  font-size: 1.3rem;
-  margin-bottom: 25px;
-  filter: drop-shadow(0px 0px 5px black);
+.hero-text .eyebrow { margin: 0 0 14px; }
+.hero-sub {
+  max-width: 620px;
+  margin: 0 auto 28px;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
 }
-
-.hero-btn {
-  display: inline-block;
-  padding: 14px 32px;
-  background-color: #AF8951;
-  color: white;
+.hero-buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.hero-buttons .btn-gold { margin-top: 0; }
+.btn-ghost {
+  padding: 11px 19px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: #fff;
+  font-weight: 600;
   text-decoration: none;
-  font-weight: bold;
-  border-radius: 4px;
   transition: background-color 0.2s ease;
 }
-
-.hero-btn:hover {
-  background-color: #574427;
-}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
 
 /* Styling Services page */
 .service-grid {
@@ -322,61 +349,6 @@
   text-decoration: none;
 }
 .btn-gold:hover { background: #574427; }
-
-/* devider voor content */
-
-.content-devider {
-  border: 0;
-  background:#000;
-  height: 1px;
-  text-align: center;
-  max-width: 1400px;
-  margin: 0 auto;
-  margin-top: 0px;
-  margin-bottom: 10px;
-}
-
-/* Tekstveld onder boxes*/
-.services-further-info {
-  max-width: 1400px;
-  background-color: #FFF;
-  border-radius: 8px;
-  margin: 0 auto;
-  margin-bottom: 20px;
-  padding: 20px;
-  text-align: left;
-  padding-bottom: 30px;
-  padding-top: 10px;
-  box-sizing: border-box;  
-  filter: drop-shadow(0px 0px 2px black);
-}
-
-.services-further-info-bottom {
-  max-width: 1400px;
-  background-color: #FFF;
-  border-radius: 8px;
-  margin: 0 auto;
-  margin-bottom: 50px;
-  padding: 20px;
-  text-align: left;
-  padding-bottom: 30px;
-  padding-top: 10px;
-  box-sizing: border-box;  
-  filter: drop-shadow(0px 0px 2px black);
-}
-
-.services-h1-blok-1 {
-  font-size: 2rem;
-  color: black;
-  padding-bottom: 10px;
-}
-
-.services-further-info-img {
-  float: right;
-  margin-left: 30px;
-  border-radius: 6px;
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
-}
 
 /* About */
 .about-wrap {
@@ -510,6 +482,15 @@
   background: rgba(16, 16, 16, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
+
+/* content blocks take the full width (body is a flex column) */
+.service-grid,
+.project-list,
+.about-wrap,
+.contact-wrap {
+  width: 100%;
+}
+
 .contact-intro img {
   width: 64px;
   height: 64px;
@@ -598,19 +579,16 @@
     font-size: 2rem;
   }
 
+  /* Homepage */
+  .hero-text h1 { font-size: 2.4rem; }
+  .hero-sub { font-size: 1.05rem; }
+
   /* About */
   .about-card { grid-template-columns: 1fr; }
   .about-photo { min-height: 380px; }
   .about-text { padding: 28px 24px; }
   .about-text h2 { font-size: 1.6rem; }
   .about-cta { flex-direction: column; align-items: flex-start; padding: 24px; }
-
-  /* image op services pagina*/
-.services-further-info-img {
-    float: none;
-    display: block;
-    margin: 20px auto;
-  }
  
   /* Project rows */
   .project-row { grid-template-columns: 1fr; }
