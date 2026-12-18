@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <title>Kroon Drone</title>
+</head>
+<body>
+
+  <div class="bg-video-container">
+    <video autoplay muted loop playsinline id="bg-video">
+      <source src="videos/droneshot.mp4" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+
+    <header class="otherHeaders">
+      <div class="logo">
+        <a href="index.html"><img class="logoImg" src="images/logo2.png" alt="Logo" id="logo"></a>
+      </div>
+
+       <!-- responsive menu -->
+         <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+      
+      <nav>
+        <ul id="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="projecten.html">Projecten</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    
+    <div class="contact-container">
+     <h1 class="contact-title">Neem contact met mij op</h1>
+     <p class="contact-explain">Als u vragen of informatie nodig heeft, vult u het formulier hieronder in en wij nemen zo spoedig mogelijk contact met u op.</p> 
+    <form id="contact-form">
+        <label for="name">Naam</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Uw Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="subject">Onderwerp</label>
+        <input type="text" id="subject" name="subject" required>
+
+        <label for="message">Bericht</label>
+        <textarea id="message" name="message" required></textarea>
+
+        <button type="submit">Verstuur</button>
+     </form>
+
+     <p id="status-message"></p>
+     </div>
+     
+     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  </div>
+
+  <footer class="footer-video">
+  <p>&copy; 2026 Kroon Drone. All rights reserved.</p>
+  </footer>
+
+  <script src="video-resume.js"></script>
+  <script src="contactform.js"></script>
+  <script src="responsiveMenu.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# --- Large media (GitHub limit: 100 MB per file) ---
+videos/test.mp4
+videos/droneshot.mp4
+
+# --- Personal / not part of the site ---
+*.pdf
+index-old-version1.html
+
+# --- .NET / Visual Studio (for the Razor Pages project later) ---
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# --- Data and uploads (CMS) ---
+*.db
+*.db-shm
+*.db-wal
+wwwroot/uploads/
+
+# --- Secrets ---
+.env
+*.env
+appsettings.*.local.json
+
+# --- OS / editor ---
+Thumbs.db
+.DS_Store
+.vscode/
