@@ -124,6 +124,13 @@
     color: #AF8951;
   }
 
+  nav a[aria-current="page"] {
+    color: #8A6A3B;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
   .logoImg {
     width: 300px;
     max-width: 100%;
