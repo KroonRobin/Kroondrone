@@ -1,7 +1,3 @@
-# --- Large media (GitHub limit: 100 MB per file) ---
-videos/test.mp4
-videos/droneshot.mp4
-
 # --- Personal / not part of the site ---
 *.pdf
 index-old-version1.html
