@@ -1,14 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
-    <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
-    <title>Kroon Drone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kroon Drone | Dronevideo, luchtfotografie en inspecties</title>
+    <meta name="description" content="Professionele dronevideo, luchtfotografie en (thermografische) drone-inspecties voor particulieren en bedrijven.">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="images/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <div class="bg-video-container">
-    <video autoplay muted loop playsinline id="bg-video">
+    <video autoplay muted loop playsinline id="bg-video" poster="videos/droneshot-poster.jpg">
       <source src="videos/droneshot.mp4" type="video/mp4">
     </video>
 
@@ -16,7 +23,7 @@
 
     <header class="otherHeaders">
       <div class="logo">
-        <a href="index.html"><img class="logoImg" src="images/logo2.png" alt="Logo" id="logo"></a>
+        <a href="index.html"><img class="logoImg" src="images/logo2.png" alt="Kroon Drone, naar de homepage" id="logo" width="600" height="123"></a>
       </div>
 
        <!-- responsive menu -->
@@ -28,23 +35,32 @@
       
       <nav>
         <ul id="menu">
-            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html" aria-current="page">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="projecten.html">Projecten</a></li>
             <li><a href="contact.html">Contact</a></li>
+            <li class="menu-contact">
+              <span class="menu-contact-label">Direct contact</span>
+              <div class="menu-contact-buttons">
+                <a class="btn-gold" href="tel:+31600000000">Bel direct</a>
+                <a class="btn-outline" href="https://wa.me/31600000000">WhatsApp</a>
+              </div>
+            </li>
         </ul>
       </nav>
     </header>
 
     <div class="hero-text">
+      <p class="eyebrow">Dronevideo · Luchtfotografie · Inspecties</p>
       <h1>Meer dan alleen beelden vanuit de lucht</h1>
-      <p>Van vastgoedpresentaties tot bouwinspecties — Kroon Drone brengt het in beeld</p>
-      <a href="services.html" class="hero-btn">Bekijk onze diensten</a>
-    </div>
-
-    <div class="">
-    </div>
+      <p class="hero-sub">Van vastgoedpresentaties tot bouwinspecties: Kroon Drone brengt het in beeld.</p>
+      <div class="hero-buttons">
+        <a href="services.html" class="btn-gold">Bekijk de diensten</a>
+        <a href="contact.html" class="btn-ghost">Neem contact op</a>
+      </div>
+    </div>  
+  </div>
 
   <footer class="footer-video">
   <p>&copy; 2026 Kroon Drone. All rights reserved.</p>

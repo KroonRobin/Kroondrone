@@ -1,15 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
-    <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
-    <title>Kroon Drone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Over mij | Kroon Drone</title>
+    <meta name="description" content="Maak kennis met Eric, eigenaar en dronepiloot van Kroon Drone, en lees hoe ik iedere opdracht zorgvuldig aanpak.">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="images/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="otherHeaders">
       <div class="logo">
-        <a href="index.html"><img class="logoImg" src="images/logo2.png" alt="Logo" id="logo"></a>
+        <a href="index.html"><img class="logoImg" src="images/logo2.png" alt="Kroon Drone, naar de homepage" id="logo" width="600" height="123"></a>
       </div>
 
        <!-- responsive menu -->
@@ -22,31 +29,67 @@
       <nav>
         <ul id="menu">
             <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
+            <li><a href="about.html" aria-current="page">About</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="projecten.html">Projecten</a></li>
             <li><a href="contact.html">Contact</a></li>
+            <li class="menu-contact">
+              <span class="menu-contact-label">Direct contact</span>
+              <div class="menu-contact-buttons">
+                <a class="btn-gold" href="tel:+31600000000">Bel direct</a>
+                <a class="btn-outline" href="https://wa.me/31600000000">WhatsApp</a>
+              </div>
+            </li>
         </ul>
       </nav>
     </header>
 
     <div class="informatiePaginas">
-      <video muted playsinline preload="auto" id="bg-video" data-paused>
+      <video muted playsinline preload="auto" id="bg-video" data-paused poster="videos/droneshot-poster.jpg">
         <source src="videos/droneshot.mp4" type="video/mp4">
       </video>
       <div class="overlay"></div>
     </div>
 
-    <div class="about-further-info">
-      <h1 class="about-h1">Meer dan alleen beelden vanuit de lucht</h1>
-      <hr class="content-devider">
-      <img class="about-further-info-img" src="images/eric-portrait.JPG" alt="flying drone">
-      <p>Een drone biedt mogelijkheden die met traditionele fotografie en inspectiemethoden vaak moeilijk of kostbaar te bereiken zijn. Bij Kroon Drone combineren we moderne dronetechnologie met een scherp oog voor detail om iedere opdracht zo goed mogelijk in beeld te brengen. Of het nu gaat om het creëren van indrukwekkende content, het vastleggen van een locatie of het uitvoeren van een nauwkeurige inspectie: we zorgen voor beelden waar u daadwerkelijk iets aan heeft.</br></br>We werken voor zowel particulieren als bedrijven en stemmen iedere opdracht af op het gewenste resultaat. Voor een vastgoedpresentatie vraagt een opdracht bijvoorbeeld om een heel andere aanpak dan voor een bouwinspectie of thermografische controle. Daarom denken we vooraf graag mee over de mogelijkheden, de gewenste beelden en de meest geschikte aanpak.</br></br>Kwaliteit, veiligheid en een professionele werkwijze staan daarbij centraal. We bereiden iedere vlucht zorgvuldig voor en voeren opdrachten uit met aandacht voor de omgeving, de omstandigheden en de geldende regelgeving. Zo kunnen we niet alleen prachtige beelden leveren, maar ook betrouwbaar en verantwoord te werk gaan.</br></br>Heeft u een project waarbij beelden vanuit de lucht een meerwaarde kunnen bieden, maar weet u nog niet precies wat er mogelijk is? Neem gerust contact op met Kroon Drone. We bespreken uw wensen en kijken samen naar een passende oplossing.</p>
-      <p>Een drone biedt mogelijkheden die met traditionele fotografie en inspectiemethoden vaak moeilijk of kostbaar te bereiken zijn. Bij Kroon Drone combineren we moderne dronetechnologie met een scherp oog voor detail om iedere opdracht zo goed mogelijk in beeld te brengen. Of het nu gaat om het creëren van indrukwekkende content, het vastleggen van een locatie of het uitvoeren van een nauwkeurige inspectie: we zorgen voor beelden waar u daadwerkelijk iets aan heeft.</br></br>We werken voor zowel particulieren als bedrijven en stemmen iedere opdracht af op het gewenste resultaat. Voor een vastgoedpresentatie vraagt een opdracht bijvoorbeeld om een heel andere aanpak dan voor een bouwinspectie of thermografische controle. Daarom denken we vooraf graag mee over de mogelijkheden, de gewenste beelden en de meest geschikte aanpak.</br></br>Kwaliteit, veiligheid en een professionele werkwijze staan daarbij centraal. We bereiden iedere vlucht zorgvuldig voor en voeren opdrachten uit met aandacht voor de omgeving, de omstandigheden en de geldende regelgeving. Zo kunnen we niet alleen prachtige beelden leveren, maar ook betrouwbaar en verantwoord te werk gaan.</br></br>Heeft u een project waarbij beelden vanuit de lucht een meerwaarde kunnen bieden, maar weet u nog niet precies wat er mogelijk is? Neem gerust contact op met Kroon Drone. We bespreken uw wensen en kijken samen naar een passende oplossing.</p>
-      <p>Een drone biedt mogelijkheden die met traditionele fotografie en inspectiemethoden vaak moeilijk of kostbaar te bereiken zijn. Bij Kroon Drone combineren we moderne dronetechnologie met een scherp oog voor detail om iedere opdracht zo goed mogelijk in beeld te brengen. Of het nu gaat om het creëren van indrukwekkende content, het vastleggen van een locatie of het uitvoeren van een nauwkeurige inspectie: we zorgen voor beelden waar u daadwerkelijk iets aan heeft.</br></br>We werken voor zowel particulieren als bedrijven en stemmen iedere opdracht af op het gewenste resultaat.</p>
+    <div class="informatie-container">
+      <p class="eyebrow">Over mij</p>
+      <h1 class="informatie-h1">De piloot achter Kroon Drone</h1>
     </div>
 
-  <footer class="footer-video">
+    <div class="about-wrap">
+      <article class="about-card">
+        <div class="about-photo">
+          <img src="images/eric_foto.png" alt="Eric, eigenaar van Kroon Drone" width="252" height="295">
+          <div class="about-name-tag">
+            <p class="about-name">Eric</p>
+            <p class="about-role">Eigenaar &amp; dronepiloot</p>
+          </div>
+        </div> 
+
+      <div class="about-text">
+        <h2>Hallo, ik ben Eric</h2>
+        <p>Met Kroon Drone combineer ik moderne dronetechnologie met een scherp oog voor detail. Of het nu gaat om indrukwekkende content, het vastleggen van een locatie of een nauwkeurige inspectie: ik lever beelden waar u echt iets aan heeft.</p>
+        <p>Ik werk voor particulieren en bedrijven en stem elke opdracht af op het gewenste resultaat. Iedere vlucht bereid ik zorgvuldig voor, met aandacht voor de omgeving, de omstandigheden en de geldende regelgeving.</p>
+
+        <div class="about-facts">
+          <div class="fact"><span class="fact-label">Certificering</span><span class="fact-value">[A1/A3 · A2]</span></div>
+          <div class="fact"><span class="fact-label">Ervaring</span><span class="fact-value">[X] jaar</span></div>
+          <div class="fact"><span class="fact-label">Werkgebied</span><span class="fact-value">[REGIO]</span></div>
+          <div class="fact"><span class="fact-label">Voor wie</span><span class="fact-value">Particulieren en bedrijven</span></div>
+        </div>
+        </div>
+      </article>
+
+      <div class="about-cta">
+        <p>Benieuwd wat ik voor uw project kan betekenen?</p>
+        <div class="about-cta-buttons">
+          <a class="btn-gold" href="tel:+316XXXXXXXX">Bel direct</a>
+          <a class="btn-outline" href="mailto:info@kroondrone.nl">Mail mij</a>
+        </div>
+      </div>
+    </div>
+
+  <footer class="footer-normal">
   <p>&copy; 2026 Kroon Drone. All rights reserved.</p>
   </footer>
 

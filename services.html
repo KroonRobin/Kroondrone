@@ -1,15 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
-    <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
-    <title>Kroon Drone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Services | Kroon Drone</title>
+    <meta name="description" content="Dronevideo, luchtfotografie, drone-inspecties en thermografische inspecties. Ontdek wat Kroon Drone voor uw project kan doen.">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="images/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="otherHeaders">
     <div class="logo">
-      <a href="index.html"><img class="logoImg" src="images/logo2.png" alt="Logo" id="logo"></a>
+      <a href="index.html"><img class="logoImg" src="images/logo2.png" alt="Kroon Drone, naar de homepage" id="logo" width="600" height="123"></a>
     </div>
 
     <!-- responsive menu -->
@@ -23,59 +30,70 @@
       <ul id="menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
+        <li><a href="services.html" aria-current="page">Services</a></li>
         <li><a href="projecten.html">Projecten</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li class="menu-contact">
+          <span class="menu-contact-label">Direct contact</span>
+          <div class="menu-contact-buttons">
+            <a class="btn-gold" href="tel:+31600000000">Bel direct</a>
+            <a class="btn-outline" href="https://wa.me/31600000000">WhatsApp</a>
+          </div>
+        </li>
       </ul>
     </nav>
   </header>
 
   <div class="informatiePaginas">
-    <video muted playsinline preload="auto" id="bg-video" data-paused>
+    <video muted playsinline preload="auto" id="bg-video" data-paused poster="videos/droneshot-poster.jpg">
       <source src="videos/droneshot.mp4" type="video/mp4">
     </video>
     <div class="overlay"></div>
   </div>
 
 <div class="informatie-container">
+  <p class="eyebrow">Diensten</p>
   <h1 class="informatie-h1">Onze services</h1>
   <p class="informatie-p">Wat ik voor u kan betekenen</p>
 </div>
 
-  <div class="box-row">
-    <div class="box">
-      <h2>Professionele Dronevideo</h2>
-      <hr class="box-header-devider">
-      <p>Van indrukwekkende luchtbeelden van een bedrijfspand tot dynamische beelden van een bouwproject, evenement of landschap. Met professionele dronevideo brengt Kroon Drone locaties en projecten vanuit een uniek perspectief in beeld.</br></br>Door gebruik te maken van stabiele, hoogwaardige beelden kunnen we zowel korte promotievideo's als uitgebreide videoreportages verzorgen. De beelden zijn geschikt voor websites, social media, bedrijfspresentaties en marketingcampagnes. </br></br> We denken graag mee over de juiste compositie, vliegroutes en beeldstijl, zodat de uiteindelijke beelden niet alleen mooi zijn, maar ook daadwerkelijk bijdragen aan het verhaal dat u wilt vertellen.</p>
-    </div>
-    <div class="box">
-      <h2>Luchtfotografie</h2>
-      <hr class="box-header-devider">
-      <p>Een locatie vanuit de lucht bekijken geeft vaak een compleet ander beeld dan fotografie vanaf de grond. Kroon Drone maakt scherpe en professionele luchtfoto's waarmee gebouwen, terreinen, projecten en landschappen op een overzichtelijke en aantrekkelijke manier worden vastgelegd.</br></br>Luchtfotografie is onder andere geschikt voor vastgoedpresentaties, bedrijfswebsites, bouwprojecten, terreindocumentatie en promotionele doeleinden. Door hoogte, perspectief en compositie zorgvuldig te combineren, zorgen we voor beelden die direct de aandacht trekken.</br></br>Of het nu gaat om één specifiek gebouw of een groter terrein, we leveren beelden die aansluiten bij het doel en de uitstraling van uw bedrijf</p>
-    </div>
-    <div class="box">
-      <h2>Drone Inspecties</h2>
-      <hr class="box-header-devider">
-      <p>Sommige locaties zijn lastig, tijdrovend of risicovol om vanaf de grond te inspecteren. Met een drone kunnen moeilijk bereikbare plaatsen vanuit de lucht snel en gedetailleerd worden gecontroleerd, zonder dat steigers, hoogwerkers of andere hulpmiddelen altijd nodig zijn.</br></br>Kroon Drone kan onder andere worden ingezet voor visuele inspecties van daken, gevels, zonnepanelen, schoorstenen, bedrijfspanden en andere constructies. Met hoogwaardige foto's en video brengen we de huidige staat van een object duidelijk in beeld.</br></br>Drone-inspecties zijn geschikt voor zowel eenmalige controles als periodieke monitoring. Zo kunnen veranderingen in de conditie van een gebouw of installatie eenvoudig worden vastgelegd en vergeleken.</p>
-    </div>
-    <div class="box">
-      <h2>Thermografische Inspecties</h2>
-      <hr class="header-devider">
-      <p>Met een warmtebeeldcamera kan een drone temperatuurverschillen zichtbaar maken die met het blote oog niet te zien zijn. Dit maakt thermografische drone-inspecties bijzonder geschikt voor het controleren van bijvoorbeeld zonnepanelen, daken, gevels en andere moeilijk bereikbare installaties.</br></br>Door vanuit de lucht warmtebeelden te verzamelen, kunnen afwijkingen en mogelijke probleemgebieden efficiënt in kaart worden gebracht. Denk bijvoorbeeld aan defecte zonnepanelen, warmteverlies of afwijkende temperatuurpatronen.</br></br>Thermografie biedt daarmee een waardevolle aanvulling op een visuele inspectie en kan helpen om mogelijke problemen vroegtijdig te signaleren, zonder dat moeilijk bereikbare plaatsen direct betreden hoeven te worden.</p>
-    </div>
-  </div>
-
-  <div class="services-further-info">
-    <h1 class="services-h1-blok-1">Meer dan alleen beelden vanuit de lucht</h1>
-    <hr class="content-devider">
-    <img class="services-further-info-img" src="images/drone-image.jpg" alt="flying drone">
-    <p>Een drone biedt mogelijkheden die met traditionele fotografie en inspectiemethoden vaak moeilijk of kostbaar te bereiken zijn. Bij Kroon Drone combineren we moderne dronetechnologie met een scherp oog voor detail om iedere opdracht zo goed mogelijk in beeld te brengen. Of het nu gaat om het creëren van indrukwekkende content, het vastleggen van een locatie of het uitvoeren van een nauwkeurige inspectie: we zorgen voor beelden waar u daadwerkelijk iets aan heeft.</br></br>We werken voor zowel particulieren als bedrijven en stemmen iedere opdracht af op het gewenste resultaat. Voor een vastgoedpresentatie vraagt een opdracht bijvoorbeeld om een heel andere aanpak dan voor een bouwinspectie of thermografische controle. Daarom denken we vooraf graag mee over de mogelijkheden, de gewenste beelden en de meest geschikte aanpak.</br></br>Kwaliteit, veiligheid en een professionele werkwijze staan daarbij centraal. We bereiden iedere vlucht zorgvuldig voor en voeren opdrachten uit met aandacht voor de omgeving, de omstandigheden en de geldende regelgeving. Zo kunnen we niet alleen prachtige beelden leveren, maar ook betrouwbaar en verantwoord te werk gaan.</br></br>Heeft u een project waarbij beelden vanuit de lucht een meerwaarde kunnen bieden, maar weet u nog niet precies wat er mogelijk is? Neem gerust contact op met Kroon Drone. We bespreken uw wensen en kijken samen naar een passende oplossing.</p>
-  </div>
-
-  <div class="services-further-info-bottom">
-    <h1 class="services-h1-blok-1">Klaar om uw project vanuit een ander perspectief te bekijken?</h1>
-    <hr class="content-devider">
-    <p>Of u nu op zoek bent naar professionele luchtbeelden, een nauwkeurige inspectie of thermografische beelden: Kroon Drone denkt graag met u mee. Iedere opdracht is anders en daarom kijken we samen naar wat er nodig is om het gewenste resultaat te bereiken.</br></br>Heeft u al een concreet idee, or wilt u eerst weten wat er met een drone mogelijk is? Neem dan vrijblijvend contact met ons op. We bespreken uw wensen, denken mee over de mogelijkheden en maken op basis daarvan een passend voorstel.</br></br>Benieuwd wat Kroon Drone voor uw project kan betekenen? Neem dan <a class="contact-link" href="contact.html">contact</a> met mij op.</p>
+  <div class="service-grid">
+    <article class="service-card">
+      <img src="images/drone-image.webp" alt="Drone in de lucht" width="1500" height="1000">
+      <div class="service-card-body">
+        <span class="service-num">01</span>
+        <h2>Professionele dronevideo</h2>
+        <p>Dynamische luchtbeelden van bedrijfspanden, bouwprojecten en evenementen, voor websites, social media en presentaties.</p>
+        <a class="read-more" href="contact.html">Lees meer →</a>
+      </div>
+    </article>
+    <article class="service-card">
+      <img src="images/drone-image.webp" alt="Drone in de lucht" width="1500" height="1000">
+      <div class="service-card-body">
+        <span class="service-num">02</span>
+        <h2>Luchtfotografie</h2>
+        <p>Een locatie vanuit de lucht bekijken geeft vaak een compleet ander beeld dan fotografie vanaf de grond.</p>
+        <a class="read-more" href="contact.html">Lees meer →</a>
+      </div>
+    </article>
+    <article class="service-card">
+      <img src="images/drone-image.webp" alt="Drone in de lucht" width="1500" height="1000">
+      <div class="service-card-body">
+        <span class="service-num">03</span>
+        <h2>Drone Inspecties</h2>
+        <p>Sommige locaties zijn lastig, tijdrovend of risicovol om vanaf de grond te inspecteren. Met een drone kunnen moeilijk...</p>
+        <a class="read-more" href="contact.html">Lees meer →</a>
+      </div>
+    </article>
+    <article class="service-card">
+      <img src="images/drone-image.webp" alt="Drone in de lucht" width="1500" height="1000">
+      <div class="service-card-body">
+        <span class="service-num">04</span>
+        <h2>Thermografische Inspecties</h2>
+        <p>Met een warmtebeeldcamera kan een drone temperatuurverschillen zichtbaar maken die met het blote oog niet te zien zijn.</p>
+        <a class="read-more" href="contact.html">Lees meer →</a>
+      </div>
+    </article>
   </div>
 
   <footer class="footer-normal">
