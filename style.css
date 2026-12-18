@@ -531,6 +531,8 @@
   margin-bottom: 10px;
 }
 
+/* contact buttons only exist in the mobile menu */
+.menu-contact { display: none; }
 
 /* Responsiveness */
 @media (max-width: 768px) {
@@ -540,25 +542,36 @@
     margin-left: 60px;
   }
 
+  /* hamburger turns into an X when the menu is open */
+  #menu-toggle.active span:nth-child(1) {
+    transform: translateY(9.5px) rotate(45deg);
+  }
+  #menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  #menu-toggle.active span:nth-child(3) {
+    transform: translateY(-9.5px) rotate(-45deg);
+  }
+
   /* responsive menu open */
   header.menu-open {
     filter: none;
     background-color: white;
   }
 
-  #menu {
+    #menu {
     display: none;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
     position: fixed;
-    top: 100px; 
+    top: 100px;
     left: 0;
     width: 100%;
     height: calc(100vh - 100px);
+    height: calc(100dvh - 100px);
+    padding: 20px 28px 32px;
     background-color: white;
-    text-align: center;
-    font-weight: bold;
+    text-align: left;
+    overflow-y: auto;
     z-index: 10;
   }
 
@@ -568,15 +581,83 @@
 
   #menu li {
     display: block;
-    padding: 15px 0;
-    font-size: 1.3rem;
+    border-bottom: 1px solid #EEE7DC;
   }
 
-  nav a {
-    color: black;
+  #menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #141414;
     text-decoration: none;
-    font-weight: bold;
-    font-size: 2rem;
+  }
+
+  /* arrow on the right */
+  #menu a::after {
+    content: "→";
+    margin-left: auto;
+    font-family: Arial, sans-serif;
+    font-size: 1.1rem;
+    color: #B8AE9F;
+  }
+
+  /* current page: gold with a dot */
+  #menu a[aria-current="page"] {
+    color: #8A6A3B;
+    text-decoration: none;
+  }
+  #menu a[aria-current="page"]::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8A6A3B;
+  }
+  #menu a[aria-current="page"]::after {
+    color: #8A6A3B;
+  }
+
+  /* contact buttons at the bottom of the menu */
+  #menu .menu-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 28px;
+    border-bottom: 0;
+  }
+  .menu-contact-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8A6A3B;
+  }
+  .menu-contact-buttons {
+    display: flex;
+    gap: 10px;
+  }
+  #menu .menu-contact-buttons a {
+    flex: 1;
+    justify-content: center;
+    padding: 14px 0;
+    border-radius: 8px;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 1rem;
+  }
+  #menu .menu-contact-buttons a::after {
+    content: none;
+  }
+  #menu .menu-contact-buttons .btn-gold {
+    margin-top: 0;
+    color: #fff;
+  }
+  #menu .menu-contact-buttons .btn-outline {
+    color: #6B5130;
   }
 
   /* Homepage */
