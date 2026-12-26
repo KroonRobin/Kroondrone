@@ -1,0 +1,79 @@
+@{
+    // "/Index", "/About", ... = the page that is open now
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
+    string? Current(string page) => currentPage == page ? "page" : null;
+}
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"]</title>
+    <meta name="description" content="@ViewData["Description"]">
+
+    <link rel="icon" href="~/favicon.ico" sizes="any">
+    <link rel="icon" href="~/images/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="~/images/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="~/style.css">
+</head>
+<body>
+
+  <header class="otherHeaders">
+    <div class="logo">
+      <a asp-page="/Index"><img class="logoImg" src="~/images/logo2.png" alt="Kroon Drone, naar de homepage" id="logo" width="600" height="123"></a>
+    </div>
+
+    <!-- responsive menu -->
+    <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav>
+      <ul id="menu">
+        <li><a asp-page="/Index" aria-current="@Current("/Index")">Home</a></li>
+        <li><a asp-page="/About" aria-current="@Current("/About")">About</a></li>
+        <li><a asp-page="/Services" aria-current="@Current("/Services")">Services</a></li>
+        <li><a asp-page="/Projecten" aria-current="@Current("/Projecten")">Projecten</a></li>
+        <li><a asp-page="/Contact" aria-current="@Current("/Contact")">Contact</a></li>
+        <li class="menu-contact">
+          <span class="menu-contact-label">Direct contact</span>
+          <div class="menu-contact-buttons">
+            <a class="btn-gold" href="tel:+31600000000">Bel direct</a>
+            <a class="btn-outline" href="https://wa.me/31600000000">WhatsApp</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- background video: plays on Home and Contact, paused on the other pages -->
+  <div class="informatiePaginas">
+    @if (ViewData["PlayVideo"] is true)
+    {
+      <video autoplay muted loop playsinline id="bg-video" poster="~/videos/droneshot-poster.jpg">
+        <source src="~/videos/droneshot.mp4" type="video/mp4">
+      </video>
+    }
+    else
+    {
+      <video muted playsinline preload="auto" id="bg-video" data-paused poster="~/videos/droneshot-poster.jpg">
+        <source src="~/videos/droneshot.mp4" type="video/mp4">
+      </video>
+    }
+    <div class="overlay"></div>
+  </div>
+
+  @RenderBody()
+
+  <footer class="footer-normal">
+    <p>&copy; @DateTime.Now.Year Kroon Drone. All rights reserved.</p>
+  </footer>
+
+  <script src="~/video-resume.js"></script>
+  <script src="~/responsiveMenu.js"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
