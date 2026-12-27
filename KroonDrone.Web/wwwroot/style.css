@@ -474,7 +474,12 @@
   text-decoration: none;
 }
 .btn-outline:hover { background: #F7F3EC; }
-/* Contact */
+button.btn-outline {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
 /* Contact */
 .contact-wrap {
   max-width: 1150px;

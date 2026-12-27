@@ -1,0 +1,35 @@
+﻿@page
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "Geen toegang | Kroon Drone";
+}
+
+<div class="informatie-container">
+    <p class="eyebrow">Beheer</p>
+    <h1 class="informatie-h1">Geen toegang</h1>
+</div>
+
+<div class="post-wrap">
+    <div class="post-card">
+        <div class="post-content">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <div class="post-body">
+                    <p>Dit account heeft geen toegang tot het beheer.</p>
+                    <p>E-mailadres: <code>@User.FindFirstValue(ClaimTypes.Email)</code></p>
+                    <p>Account-ID: <code>@User.FindFirstValue(ClaimTypes.NameIdentifier)</code></p>
+                </div>
+                <form class="post-actions" method="post" asp-page="/Uitloggen">
+                    <button class="btn-outline" type="submit">Uitloggen</button>
+                </form>
+            }
+            else
+            {
+                <p>U bent niet ingelogd.</p>
+                <div class="post-actions">
+                    <a class="btn-gold" asp-page="/Admin/Index">Inloggen</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
