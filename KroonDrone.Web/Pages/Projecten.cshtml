@@ -1,4 +1,6 @@
 @page
+@model ProjectenModel
+@inject PostText PostText
 @{
     ViewData["Title"] = "Projecten | Kroon Drone";
     ViewData["Description"] = "Bekijk projecten van Kroon Drone, van isolatiecontrole met warmtebeelden tot luchtbeelden van bouwprojecten en evenementen.";
@@ -11,93 +13,23 @@
 </div>
 
 <div class="project-list">
-  <article class="project-row">
-    <div class="project-media">
-      <img src="~/images/thermal-img.webp" alt="Warmtebeeld van huurwoningen" width="1024" height="805">
-    </div>
-    <div class="project-text">
-      <div class="tags">
-        <span class="tag tag-type">Thermografie</span>
-        <span class="tag">Huurwoningen</span>
-      </div>
-    <h2>Controle isolatie huurwoningen</h2>
-    <p>Van indrukwekkende luchtbeelden van een bedrijfspand tot dynamische beelden van een bouwproject...</p>
-    <a class="btn-gold" asp-page="/Contact">Bekijk project</a>
-    </div>
-  </article>
+  @if (Model.Posts.Count == 0)
+  {
+    <p class="informatie-p">Binnenkort vindt u hier onze projecten.</p>
+  }
 
-  <article class="project-row">
-    <div class="project-media">
-      <img src="~/images/thermal-img.webp" alt="Warmtebeeld van huurwoningen" width="1024" height="805" loading="lazy">
-    </div>
-    <div class="project-text">
-      <div class="tags">
-        <span class="tag tag-type">Thermografie</span>
-        <span class="tag">Huurwoningen</span>
+  @foreach (var post in Model.Posts)
+  {
+    <article class="project-row">
+      <div class="project-media">
+        <img src="@(post.CoverImagePath ?? "/images/drone-image.webp")" alt="" loading="lazy">
       </div>
-    <h2>Videografie Opening Recyclingcentrum</h2>
-    <p>Een locatie vanuit de lucht bekijken geeft vaak een compleet ander beeld dan fotografie vanaf de grond...</p>
-    <a class="btn-gold" asp-page="/Contact">Bekijk project</a>
-    </div>
-  </article>
-
-  <article class="project-row">
-    <div class="project-media">
-      <img src="~/images/thermal-img.webp" alt="Warmtebeeld van huurwoningen" width="1024" height="805" loading="lazy">
-    </div>
-    <div class="project-text">
-      <div class="tags">
-        <span class="tag tag-type">Thermografie</span>
-        <span class="tag">Huurwoningen</span>
+      <div class="project-text">
+        <partial name="_PostTags" model="post" />
+        <h2>@post.Title</h2>
+        <p>@PostText.Excerpt(post)</p>
+        <a class="btn-gold" asp-page="/Project" asp-route-slug="@post.Slug" aria-label="Bekijk project: @post.Title">Bekijk project</a>
       </div>
-    <h2>Documentatie Bouwproject Zwembad</h2>
-    <p>Sommige locaties zijn lastig, tijdrovend of risicovol om vanaf de grond te inspecteren...</p>
-    <a class="btn-gold" asp-page="/Contact">Bekijk project</a>
-    </div>
-  </article>
-
-  <article class="project-row">
-    <div class="project-media">
-      <img src="~/images/thermal-img.webp" alt="Warmtebeeld van huurwoningen" width="1024" height="805" loading="lazy">
-    </div>
-    <div class="project-text">
-      <div class="tags">
-        <span class="tag tag-type">Thermografie</span>
-        <span class="tag">Huurwoningen</span>
-      </div>
-    <h2>Project 4</h2>
-    <p>Sommige locaties zijn lastig, tijdrovend of risicovol om vanaf de grond te inspecteren...</p>
-    <a class="btn-gold" asp-page="/Contact">Bekijk project</a>
-    </div>
-  </article>
-
-  <article class="project-row">
-    <div class="project-media">
-      <img src="~/images/thermal-img.webp" alt="Warmtebeeld van huurwoningen" width="1024" height="805" loading="lazy">
-    </div>
-    <div class="project-text">
-      <div class="tags">
-        <span class="tag tag-type">Thermografie</span>
-        <span class="tag">Huurwoningen</span>
-      </div>
-    <h2>Project 5</h2>
-    <p>Sommige locaties zijn lastig, tijdrovend of risicovol om vanaf de grond te inspecteren...</p>
-    <a class="btn-gold" asp-page="/Contact">Bekijk project</a>
-    </div>
-  </article>
-
-  <article class="project-row">
-    <div class="project-media">
-      <img src="~/images/thermal-img.webp" alt="Warmtebeeld van huurwoningen" width="1024" height="805" loading="lazy">
-    </div>
-    <div class="project-text">
-      <div class="tags">
-        <span class="tag tag-type">Thermografie</span>
-        <span class="tag">Huurwoningen</span>
-      </div>
-    <h2>Project 6</h2>
-    <p>Sommige locaties zijn lastig, tijdrovend of risicovol om vanaf de grond te inspecteren...</p>
-    <a class="btn-gold" asp-page="/Contact">Bekijk project</a>
-    </div>
-  </article>
+    </article>
+  }
 </div>

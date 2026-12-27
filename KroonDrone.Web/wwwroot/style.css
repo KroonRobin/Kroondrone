@@ -350,6 +350,54 @@
 }
 .btn-gold:hover { background: #574427; }
 
+/* Project page (one post) */
+.post-wrap {
+  width: 100%;
+  max-width: 900px;
+  margin: 40px auto 50px;
+  padding: 0 20px;
+}
+.post-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+.post-cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.post-content { padding: 44px 48px; display: flex; flex-direction: column; gap: 24px; }
+
+/* long words and big photos can never break the layout */
+.post-body { max-width: 70ch; overflow-wrap: anywhere; line-height: 1.7; color: #3f3f3f; }
+.post-body > * + * { margin-top: 16px; }
+.post-body h1,
+.post-body h2,
+.post-body h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.25; color: #141414; }
+.post-body h1,
+.post-body h2 { font-size: 1.5rem; }
+.post-body h3 { font-size: 1.2rem; }
+.post-body > * + h1,
+.post-body > * + h2,
+.post-body > * + h3 { margin-top: 28px; }
+.post-body ul,
+.post-body ol { padding-left: 24px; }
+.post-body img { max-width: 100%; height: auto; border-radius: 10px; }
+.post-body a { color: #8A6A3B; }
+.post-body blockquote { padding: 4px 0 4px 18px; border-left: 3px solid #C9A46A; }
+.post-body pre { overflow-x: auto; }
+
+.post-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.post-actions .btn-gold { margin-top: 0; }
+
+/* long titles and texts on the project cards are cut off neatly */
+.project-text h2,
+.project-text p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.project-text h2 { -webkit-line-clamp: 2; }
+.project-text p { -webkit-line-clamp: 4; overflow-wrap: anywhere; }
+
 /* About */
 .about-wrap {
   max-width: 1150px;
@@ -677,6 +725,9 @@
   .project-media { height: 220px; }
   .project-text { padding: 28px 24px; }
   .project-text h2 { font-size: 1.4rem; }
+
+  /* Project page */
+  .post-content { padding: 28px 24px; }
 
   /* About Heading */
     .informatie-h1 { font-size: 2.2rem; }

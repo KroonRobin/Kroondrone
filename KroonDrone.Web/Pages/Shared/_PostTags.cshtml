@@ -1,0 +1,10 @@
+@model Post
+@if (Model.TagList.Length > 0)
+{
+  <div class="tags">
+    @for (var i = 0; i < Model.TagList.Length; i++)
+    {
+      <span class="tag @(i == 0 ? "tag-type" : "")">@Model.TagList[i]</span>
+    }
+  </div>
+}

@@ -1,6 +1,6 @@
 @{
     // "/Index", "/About", ... = the page that is open now
-    var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
+    var currentPage = ViewData["ActivePage"] as string ?? ViewContext.RouteData.Values["page"]?.ToString();
     string? Current(string page) => currentPage == page ? "page" : null;
 }
 <!DOCTYPE html>
