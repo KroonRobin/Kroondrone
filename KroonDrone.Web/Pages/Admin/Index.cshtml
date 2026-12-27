@@ -1,0 +1,21 @@
+﻿@page
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "Beheer | Kroon Drone";
+}
+
+<div class="informatie-container">
+    <p class="eyebrow">Beheer</p>
+    <h1 class="informatie-h1">Welkom @User.FindFirstValue(ClaimTypes.GivenName)</h1>
+</div>
+
+<div class="post-wrap">
+    <div class="post-card">
+        <div class="post-content">
+            <p>U bent ingelogd als @User.FindFirstValue(ClaimTypes.Email).</p>
+            <form class="post-actions" method="post" asp-page="/Uitloggen">
+                <button class="btn-outline" type="submit">Uitloggen</button>
+            </form>
+        </div>
+    </div>
+</div>
