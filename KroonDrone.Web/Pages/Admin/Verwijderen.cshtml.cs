@@ -1,11 +1,12 @@
 using KroonDrone.Web.Data;
+using KroonDrone.Web.Services;
 using KroonDrone.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace KroonDrone.Web.Pages.Admin;
 
-public class VerwijderenModel(AppDbContext db) : PageModel
+public class VerwijderenModel(AppDbContext db, PhotoStore photos) : PageModel
 {
     public Post Post { get; private set; } = null!;
 
@@ -27,6 +28,8 @@ public class VerwijderenModel(AppDbContext db) : PageModel
 
         db.Posts.Remove(post);
         await db.SaveChangesAsync();
+
+        photos.Delete(post.CoverImagePath);
 
         TempData["Message"] = $"\"{post.Title}\" is verwijderd.";
         return RedirectToPage("/Admin/Index");

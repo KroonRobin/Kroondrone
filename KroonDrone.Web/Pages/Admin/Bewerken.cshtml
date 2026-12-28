@@ -9,12 +9,14 @@
     <p class="eyebrow">Beheer</p>
     <h1 class="informatie-h1">@heading</h1>
 </div>
-<div class="post-wrap">  
-    <div class="post-card">
-        <form class="post-content" method="post" asp-page="/Admin/Bewerken">
+@if (!Model.ShowPreview)
+{
+    <div class="post-wrap">
+        <div class="post-card">
+        <form class="post-content" method="post" enctype="multipart/form-data" asp-page="/Admin/Bewerken">
             <div class="field">
                 <label asp-for="Input.Title"></label>
-                <input asp-for="Input.Title">
+                <input asp-for="Input.Title" required>
                 <span asp-validation-for="Input.Title"></span>
             </div>
             
@@ -32,16 +34,29 @@
             
             <div class="field">
                 <label asp-for="Input.BodyMarkdown"></label>
-                <textarea asp-for="Input.BodyMarkdown" rows="14"></textarea>
+                <textarea asp-for="Input.BodyMarkdown" rows="14" required></textarea>
                 <span asp-validation-for="Input.BodyMarkdown"></span>
                 <small>**vet**, *schuin*, ## tussenkop, - punt in een lijst, [tekst](https://adres.nl) voor een link</small>
             </div>
-            
+
+            <div class="field">
+                <label asp-for="Photo">Foto (niet verplicht)</label>
+                @if (Model.CurrentPhoto is not null)
+                {    
+                    <img class="current-photo" src="@Model.CurrentPhoto" alt="De foto die nu bij dit bericht staat">
+                }
+                <input asp-for="Photo" accept="image/jpeg,image/png,image/webp">
+                <span asp-validation-for="Photo"></span>
+                <small>JPG, PNG of WebP, maximaal 25 MB</small>
+            </div>
+            @if (Model.CurrentPhoto is not null)
+            {
+                <label class="check"><input asp-for="RemovePhoto"> Foto verwijderen</label>
+            }
             <label class="check"><input asp-for="Input.IsPublished"> Zichtbaar op de website</label>
-            
             <div class="post-actions">
                 <button class="btn-gold" type="submit">Opslaan</button>
-                <button class="btn-outline" type="submit" asp-page-handler="Preview" asp-fragment="voorbeeld">Voorbeeld</button>
+                <button class="btn-outline" type="submit" asp-page-handler="Preview" formtarget="_blank">Voorbeeld</button>
                 <a class="btn-outline" asp-page="/Admin/Index">Terug</a>
                 @if (Model.Id is not null)
                 {
@@ -51,16 +66,24 @@
         </form>
     </div>
 </div>
-
-@if (Model.ShowPreview)
+}
+else
 {
-    <div class="post-wrap" id="voorbeeld">
+    <div class="post-wrap">
         <div class="post-card">
+            @if (Model.PreviewPhoto is not null)
+            {
+                <img class="post-cover" src="@Model.PreviewPhoto" alt="">
+            }
             <div class="post-content">
-                <p>Voorbeeld, nog niet opgeslagen</p>
+                <p>Voorbeeld, nog niet opgeslagen. Sluit dit tabblad om verder te gaan.</p>
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <p class="field-validation-error">@error.ErrorMessage</p>
+                }
                 <h2>@Model.Input.Title</h2>
                 <div class="post-body">
-                    @PostText.ToHtml(Model.Input.BodyMarkdown)
+                    @PostText.ToHtml(Model.Input.BodyMarkdown ?? "")
                 </div>
             </div>
         </div>

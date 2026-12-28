@@ -633,9 +633,10 @@ button.btn-gold {
     gap: 10px;
 }
 
-/* The header stays on top, so stop scrolling a bit earlier */
-#voorbeeld {
-    scroll-margin-top: 120px;
+.current-photo {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 10px;
 }
 
 /* Footer */
