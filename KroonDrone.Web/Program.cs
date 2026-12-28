@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.MicrosoftAccount;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,7 @@ builder.Services.AddRouting(o => o.LowercaseUrls = true);
 builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseSqlite(builder.Configuration.GetConnectionString("Default")));
 builder.Services.AddSingleton<PostText>();
+builder.Services.AddSingleton<PhotoStore>();
 
 var auth = builder.Services.AddAuthentication(o =>
 {
@@ -79,6 +81,13 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Uploaded photos are outside wwwroot, so they need their own line
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(app.Services.GetRequiredService<PhotoStore>().Folder),
+    RequestPath = "/uploads"
+});
 
 app.UseRouting();
 

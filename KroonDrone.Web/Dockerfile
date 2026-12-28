@@ -5,6 +5,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 # The database lives in /data, outside the app, so it survives updates
 RUN mkdir -p /data && chown $APP_UID /data
 ENV ConnectionStrings__Default="Data Source=/data/kroondrone.db"
+ENV Uploads__Folder="/data/uploads"
 USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
