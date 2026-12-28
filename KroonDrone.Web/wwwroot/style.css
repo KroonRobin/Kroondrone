@@ -474,10 +474,16 @@
   text-decoration: none;
 }
 .btn-outline:hover { background: #F7F3EC; }
+
+button.btn-gold,
 button.btn-outline {
     font: inherit;
     font-weight: 600;
     cursor: pointer;
+}
+
+button.btn-gold {
+    border: none;
 }
 
 /* Contact */
@@ -555,6 +561,82 @@ button.btn-outline {
 }
 .contact-intro p { margin: 0; font-size: 1.05rem; line-height: 1.55; color: rgba(255, 255, 255, 0.9); }
 .contact-intro strong { color: #fff; }
+
+/* Admin */
+.admin-list {
+    list-style: none;
+}
+
+.admin-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid #EEE7DC;
+}
+
+.admin-list-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-wrap: anywhere;
+}
+
+.admin-list-text span {
+    font-size: 0.875rem;
+    color: #6B5130;
+}
+
+.admin-message {
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: #F7F3EC;
+    overflow-wrap: anywhere;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field label {
+    font-weight: 600;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #8A6A3B;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.field small {
+    color: #555;
+}
+
+.field-validation-error {
+    color: #B3261E;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* The header stays on top, so stop scrolling a bit earlier */
+#voorbeeld {
+    scroll-margin-top: 120px;
+}
 
 /* Footer */
 .footer-normal{

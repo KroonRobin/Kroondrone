@@ -1,0 +1,22 @@
+﻿@page "{id:int}"
+@model VerwijderenModel
+@{
+    ViewData["Title"] = "Bericht verwijderen | Kroon Drone";
+}
+
+<div class="informatie-container">
+    <p class="eyebrow">Beheer</p>
+    <h1 class="informatie-h1">Bericht verwijderen</h1>
+</div>
+
+<div class="post-wrap">
+    <div class="post-card">
+        <div class="post-content">
+            <p>Weet u zeker dat u <strong>@Model.Post.Title</strong> wilt verwijderen? Dit kan niet ongedaan worden gemaakt.</p>
+            <form class="post-actions" method="post">
+                <button class="btn-gold" type="submit">Ja, verwijderen</button>
+                <a class="btn-outline" asp-page="/Admin/Bewerken" asp-route-id="@Model.Post.Id">Nee, terug</a>
+            </form>
+        </div>
+    </div>
+</div>

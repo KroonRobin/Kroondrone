@@ -1,0 +1,34 @@
+using KroonDrone.Web.Data;
+using KroonDrone.Web.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace KroonDrone.Web.Pages.Admin;
+
+public class VerwijderenModel(AppDbContext db) : PageModel
+{
+    public Post Post { get; private set; } = null!;
+
+    // Opening the page only asks the question
+    public async Task<IActionResult> OnGetAsync(int id)
+    {
+        var post = await db.Posts.FindAsync(id);
+        if (post is null) return NotFound();
+
+        Post = post;
+        return Page();
+    }
+
+    // Only the button really deletes the post
+    public async Task<IActionResult> OnPostAsync(int id)
+    {
+        var post = await db.Posts.FindAsync(id);
+        if (post is null) return NotFound();
+
+        db.Posts.Remove(post);
+        await db.SaveChangesAsync();
+
+        TempData["Message"] = $"\"{post.Title}\" is verwijderd.";
+        return RedirectToPage("/Admin/Index");
+    }
+}

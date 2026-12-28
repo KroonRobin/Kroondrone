@@ -1,4 +1,5 @@
 ﻿@page
+@model IndexModel
 @using System.Security.Claims
 @{
     ViewData["Title"] = "Beheer | Kroon Drone";
@@ -12,6 +13,32 @@
 <div class="post-wrap">
     <div class="post-card">
         <div class="post-content">
+            @if (TempData["Message"] is string message)
+            {
+                <p class="admin-message" role="status">@message</p>
+            }
+
+            <div class="post-actions">
+                <a class="btn-gold" asp-page="/Admin/Bewerken">Nieuw bericht</a>
+            </div>
+
+            @if (Model.Posts.Count == 0)
+            {
+                <p>Er zijn nog geen berichten.</p>
+            }
+
+            <ul class="admin-list">
+                @foreach (var post in Model.Posts)
+                {
+                    <li>
+                        <div class="admin-list-text">
+                            <strong>@post.Title</strong>
+                            <span>@(post.IsPublished ? "Gepubliceerd" : "Concept")</span>
+                        </div>
+                        <a class="btn-outline" asp-page="/Admin/Bewerken" asp-route-id="@post.Id" aria-label="Bewerken: @post.Title">Bewerken</a>
+                    </li>
+                }
+            </ul>
             <p>U bent ingelogd als @User.FindFirstValue(ClaimTypes.Email).</p>
             <form class="post-actions" method="post" asp-page="/Uitloggen">
                 <button class="btn-outline" type="submit">Uitloggen</button>
