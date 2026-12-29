@@ -137,6 +137,7 @@
   }
 
   nav a {
+    white-space: nowrap;
     color: black;
     text-decoration: none;
     font-weight: bold;
