@@ -9,6 +9,11 @@ using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
+
+// Settings that only exist on the server, such as the login secret. This file is never in Git
+Directory.SetCurrentDirectory(builder.Environment.ContentRootPath);
+builder.Configuration.AddJsonFile("App_Data/settings.json", optional: true);
+
 // Add services to the container.
 builder.Services.AddRazorPages(o =>
     o.Conventions.AuthorizeFolder("/Admin", "Admin"));

@@ -24,18 +24,44 @@ public class PhotoStore(IConfiguration config)
             return null;
         if ((long)codec.Info.Width * codec.Info.Height > MaxPixels) return null;
 
-        using var photo = SKImage.FromEncodedData(data);
-        if (photo is null) return null;
+        // Read a big photo at a smaller size straight away, that needs much less memory
+        var readSize = codec.Info.Size;
+        for (var part = 1; part < 8; part++)
+        {
+            var option = codec.GetScaledDimensions(part / 8f);
+            if (Math.Max(option.Width, option.Height) < MaxSide) continue;
+            readSize = option;
+            break;
+        }
+
+        using var pixels = new SKBitmap(new SKImageInfo(readSize.Width, readSize.Height,
+            SKColorType.Rgba8888, SKAlphaType.Premul, SKColorSpace.CreateSrgb()));
+        var result = codec.GetPixels(pixels.Info, pixels.GetPixels());
+        if (result is not (SKCodecResult.Success or SKCodecResult.IncompleteInput)) return null;
+        pixels.SetImmutable();
+        using var photo = SKImage.FromBitmap(pixels);
+
+        // A phone often saves a photo on its side, with a note how to turn it
+        var turn = codec.EncodedOrigin switch
+        {
+            SKEncodedOrigin.RightTop => 90,
+            SKEncodedOrigin.BottomRight => 180,
+            SKEncodedOrigin.LeftBottom => 270,
+            _ => 0
+        };
+        var onItsSide = turn is 90 or 270;
 
         // Draw the photo again, smaller. The new file has no hidden data, such as the GPS location
         var scale = Math.Min(1f, (float)MaxSide / Math.Max(photo.Width, photo.Height));
-        var size = new SKImageInfo(
-            Math.Max(1, (int)(photo.Width * scale)),
-            Math.Max(1, (int)(photo.Height * scale)),
+        var width = Math.Max(1, (int)(photo.Width * scale));
+        var height = Math.Max(1, (int)(photo.Height * scale));
+        var size = new SKImageInfo(onItsSide ? height : width, onItsSide ? width : height,
             SKColorType.Rgba8888, SKAlphaType.Premul, SKColorSpace.CreateSrgb());
 
         using var surface = SKSurface.Create(size);
-        surface.Canvas.DrawImage(photo, SKRect.Create(size.Width, size.Height),
+        surface.Canvas.Translate(size.Width / 2f, size.Height / 2f);
+        surface.Canvas.RotateDegrees(turn);
+        surface.Canvas.DrawImage(photo, SKRect.Create(-width / 2f, -height / 2f, width, height),
             new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear));
         using var small = surface.Snapshot();
         using var webp = small.Encode(SKEncodedImageFormat.Webp, 80);

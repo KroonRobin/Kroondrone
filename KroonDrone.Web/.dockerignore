@@ -32,3 +32,4 @@ README.md
 **/*.db-shm
 **/*.db-wal
 **/uploads
+**/App_Data

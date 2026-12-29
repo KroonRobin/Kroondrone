@@ -13,6 +13,7 @@ obj/
 *.db-shm
 *.db-wal
 uploads/
+App_Data/
 
 # --- Secrets ---
 .env
