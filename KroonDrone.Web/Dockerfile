@@ -6,6 +6,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 RUN mkdir -p /data && chown $APP_UID /data
 ENV ConnectionStrings__Default="Data Source=/data/kroondrone.db"
 ENV Uploads__Folder="/data/uploads"
+ENV Keys__Folder="/data/keys"
 USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
@@ -29,6 +30,8 @@ RUN dotnet publish "./KroonDrone.Web.csproj" -c $BUILD_CONFIGURATION -o /app/pub
 
 # This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
 FROM base AS final
+# The host handles HTTPS and tells the app about it in extra headers
+ENV ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
 WORKDIR /app
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "KroonDrone.Web.dll"]

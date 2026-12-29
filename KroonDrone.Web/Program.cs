@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.MicrosoftAccount;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +17,15 @@ builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseSqlite(builder.Configuration.GetConnectionString("Default")));
 builder.Services.AddSingleton<PostText>();
 builder.Services.AddSingleton<PhotoStore>();
+
+// Keep the keys of the login cookie in a fixed folder, so a restart logs nobody out
+var keysFolder = builder.Configuration["Keys:Folder"];
+if (!string.IsNullOrEmpty(keysFolder))
+{
+builder.Services.AddDataProtection()
+    .SetApplicationName("KroonDrone")
+    .PersistKeysToFileSystem(new DirectoryInfo(keysFolder));
+}
 
 var auth = builder.Services.AddAuthentication(o =>
 {
@@ -79,6 +89,9 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
+// Show our own page for errors without a page, such as 404
+app.UseStatusCodePagesWithReExecute("/Error", "?code={0}");
 
 app.UseHttpsRedirection();
 
