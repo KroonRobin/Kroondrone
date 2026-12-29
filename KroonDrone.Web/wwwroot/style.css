@@ -874,7 +874,8 @@ button.btn-gold {
 
   /* About */
   .about-card { grid-template-columns: 1fr; }
-  .about-photo { min-height: 380px; }
+  .about-photo { min-height: min(125vw, 560px); }
+  .about-photo img { object-position: center 55%; }
   .about-text { padding: 28px 24px; }
   .about-text h2 { font-size: 1.6rem; }
   .about-cta { flex-direction: column; align-items: flex-start; padding: 24px; }
