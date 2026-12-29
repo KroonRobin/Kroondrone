@@ -1,0 +1,49 @@
+﻿@page "/services/{slug}"
+@model ServiceModel
+@inject PostText PostText
+@{
+    ViewData["Title"] = $"{Model.Post.Title} | Kroon Drone";
+    ViewData["Description"] = PostText.Excerpt(Model.Post);
+    ViewData["ActivePage"] = "/Services";
+}
+
+<div class="informatie-container">
+    <p class="eyebrow">Dienst</p>
+    <h1 class="informatie-h1">@Model.Post.Title</h1>
+</div>
+
+<div class="service-layout">
+    <article class="post-card">
+        @if (Model.Post.CoverImagePath is not null)
+        {
+            <img class="post-cover" src="@Model.Post.CoverImagePath" alt="">
+        }
+        <div class="post-content">
+            <div class="post-body">
+                @PostText.ToHtml(Model.Post.BodyMarkdown)
+            </div>
+        </div>
+    </article>
+
+    <aside class="service-side">
+        <div class="side-contact">
+            <h2>Interesse?</h2>
+            <p>Bel of stuur een bericht, dan bespreken we wat u nodig heeft.</p>
+            <a class="btn-gold" asp-page="/Contact">Neem contact op</a>
+        </div>
+
+        @if (Model.Others.Count > 0)
+        {
+            <div class="side-services">
+                <h2>Andere diensten</h2>
+                @foreach (var other in Model.Others)
+                {
+                    <a class="service-mini" asp-page="/Service" asp-route-slug="@other.Slug">
+                        <img src="@(other.CoverImagePath ?? "/images/drone-image.webp")" alt="">
+                        <span>@other.Title</span>
+                    </a>
+                }
+            </div>
+        }
+    </aside>
+</div>

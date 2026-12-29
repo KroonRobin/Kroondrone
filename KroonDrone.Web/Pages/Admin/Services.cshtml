@@ -1,0 +1,35 @@
+﻿@page
+@model ServicesModel
+@{
+    ViewData["Title"] = "Services beheren | Kroon Drone";
+}
+
+<div class="informatie-container">
+    <p class="eyebrow">Beheer</p>
+    <h1 class="informatie-h1">Services</h1>
+</div>
+
+<div class="post-wrap">
+    <div class="post-card">
+        <div class="post-content">
+            <partial name="_AdminMenu" />
+
+            @if (TempData["Message"] is string message)
+            {
+                <p class="admin-message" role="status">@message</p>
+            }
+
+            <ul class="admin-list">
+                @foreach (var post in Model.Posts)
+                {
+                    <li>
+                        <div class="admin-list-text">
+                            <strong>@post.Title</strong>
+                        </div>
+                        <a class="btn-outline" asp-page="/Admin/Bewerken" asp-route-id="@post.Id" aria-label="Bewerken: @post.Title">Bewerken</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>

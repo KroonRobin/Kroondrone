@@ -13,18 +13,20 @@
 <div class="post-wrap">
     <div class="post-card">
         <div class="post-content">
+            <partial name="_AdminMenu" />
+
             @if (TempData["Message"] is string message)
             {
                 <p class="admin-message" role="status">@message</p>
             }
 
             <div class="post-actions">
-                <a class="btn-gold" asp-page="/Admin/Bewerken">Nieuw bericht</a>
+                <a class="btn-gold" asp-page="/Admin/Bewerken">Nieuw project</a>
             </div>
 
             @if (Model.Posts.Count == 0)
             {
-                <p>Er zijn nog geen berichten.</p>
+                <p>Er zijn nog geen projecten.</p>
             }
 
             <ul class="admin-list">

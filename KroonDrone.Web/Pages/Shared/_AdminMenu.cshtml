@@ -1,0 +1,9 @@
+﻿@{
+    // The admin page that is open now, for example "/Admin/Services"
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
+    string? Current(string page) => currentPage == page ? "page" : null;
+}
+<div class="admin-menu">
+    <a asp-page="/Admin/Index" aria-current="@Current("/Admin/Index")">Projecten</a>
+    <a asp-page="/Admin/Services" aria-current="@Current("/Admin/Services")">Services</a>
+</div>

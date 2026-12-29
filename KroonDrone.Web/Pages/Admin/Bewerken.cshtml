@@ -2,7 +2,8 @@
 @model BewerkenModel
 @inject PostText PostText
 @{ 
-    var heading = Model.Id is null ? "Nieuw bericht" : "Bericht bewerken";
+    var heading = Model.IsService ? "Service bewerken"
+    : Model.Id is null ? "Nieuw project" : "Project bewerken";
     ViewData["Title"] = $"{heading} | Kroon Drone";
 }
 <div class="informatie-container"> 
@@ -26,11 +27,14 @@
                 <span asp-validation-for="Input.Summary"></span>
             </div>
             
-            <div class="field">
-                <label asp-for="Input.Tags"></label>
-                <input asp-for="Input.Tags">
-                <span asp-validation-for="Input.Tags"></span>
-            </div>
+            @if (!Model.IsService)
+            {
+                <div class="field">
+                    <label asp-for="Input.Tags"></label>
+                    <input asp-for="Input.Tags">
+                    <span asp-validation-for="Input.Tags"></span>
+                </div>
+            }
             
             <div class="field">
                 <label asp-for="Input.BodyMarkdown"></label>
@@ -43,7 +47,7 @@
                 <label asp-for="Photo">Foto (niet verplicht)</label>
                 @if (Model.CurrentPhoto is not null)
                 {    
-                    <img class="current-photo" src="@Model.CurrentPhoto" alt="De foto die nu bij dit bericht staat">
+                    <img class="current-photo" src="@Model.CurrentPhoto" alt="De foto die nu wordt gebruikt.">
                 }
                 <input asp-for="Photo" accept="image/jpeg,image/png,image/webp">
                 <span asp-validation-for="Photo"></span>
@@ -53,12 +57,15 @@
             {
                 <label class="check"><input asp-for="RemovePhoto"> Foto verwijderen</label>
             }
-            <label class="check"><input asp-for="Input.IsPublished"> Zichtbaar op de website</label>
+            @if (!Model.IsService)
+            {
+                <label class="check"><input asp-for="Input.IsPublished"> Zichtbaar op de website</label>
+            }
             <div class="post-actions">
                 <button class="btn-gold" type="submit">Opslaan</button>
                 <button class="btn-outline" type="submit" asp-page-handler="Preview" formtarget="_blank">Voorbeeld</button>
-                <a class="btn-outline" asp-page="/Admin/Index">Terug</a>
-                @if (Model.Id is not null)
+                <a class="btn-outline" asp-page="@Model.ListPage">Terug</a>
+                @if (Model.Id is not null && !Model.IsService)
                 {
                     <a class="btn-outline" asp-page="/Admin/Verwijderen" asp-route-id="@Model.Id">Verwijderen</a>
                 }

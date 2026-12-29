@@ -2,9 +2,63 @@ using KroonDrone.Web.Models;
 
 namespace KroonDrone.Web.Data;
 
-// Example posts to test with. Only used while developing, and only when there are no posts yet
 public static class SeedData
 {
+    // The four services, only added when there are none yet
+    public static void AddServices(AppDbContext db)
+    {
+        if (db.Posts.Any(p => p.IsService)) return;
+
+        db.Posts.AddRange(
+            new Post
+            {
+                Title = "Professionele dronevideo",
+                Slug = "professionele-dronevideo",
+                Summary = "Dynamische luchtbeelden van bedrijfspanden, bouwprojecten en evenementen, voor websites, social media en presentaties.",
+                BodyMarkdown = "[Hier komt de tekst over deze dienst.]",
+                CoverImagePath = "/images/drone-image.webp",
+                IsService = true,
+                IsPublished = true,
+                CreatedAt = new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc)
+            },
+            new Post
+            {
+                Title = "Luchtfotografie",
+                Slug = "luchtfotografie",
+                Summary = "Een locatie vanuit de lucht bekijken geeft vaak een compleet ander beeld dan fotografie vanaf de grond.",
+                BodyMarkdown = "[Hier komt de tekst over deze dienst.]",
+                CoverImagePath = "/images/milieustraat.jpeg",
+                IsService = true,
+                IsPublished = true,
+                CreatedAt = new DateTime(2026, 1, 2, 12, 0, 0, DateTimeKind.Utc)
+            },
+            new Post
+            {
+                Title = "Drone Inspecties",
+                Slug = "drone-inspecties",
+                Summary = "Sommige locaties zijn lastig, tijdrovend of risicovol om vanaf de grond te inspecteren.",
+                BodyMarkdown = "[Hier komt de tekst over deze dienst.]",
+                CoverImagePath = "/images/drone-image.webp",
+                IsService = true,
+                IsPublished = true,
+                CreatedAt = new DateTime(2026, 1, 3, 12, 0, 0, DateTimeKind.Utc)
+            },
+            new Post
+            {
+                Title = "Thermografische Inspecties",
+                Slug = "thermografische-inspecties",
+                Summary = "Met een warmtebeeldcamera kan een drone temperatuurverschillen zichtbaar maken die met het blote oog niet te zien zijn.",
+                BodyMarkdown = "[Hier komt de tekst over deze dienst.]",
+                CoverImagePath = "/images/thermal-img.webp",
+                IsService = true,
+                IsPublished = true,
+                CreatedAt = new DateTime(2026, 1, 4, 12, 0, 0, DateTimeKind.Utc)
+            });
+
+        db.SaveChanges();
+    }
+
+    // Example posts to test with. Only used while developing, and only when there are no posts yet
     public static void AddExamplePosts(AppDbContext db)
     {
         if (db.Posts.Any()) return;

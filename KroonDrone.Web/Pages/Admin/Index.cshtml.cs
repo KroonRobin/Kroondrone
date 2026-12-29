@@ -14,6 +14,7 @@ public class IndexModel(AppDbContext db) : PageModel
     {
         Posts = await db.Posts
             .AsNoTracking()
+            .Where(p => !p.IsService)
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync();
     }

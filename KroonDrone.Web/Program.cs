@@ -80,6 +80,7 @@ using (var scope = app.Services.CreateScope())
     {
         SeedData.AddExamplePosts(db);
     }
+    SeedData.AddServices(db);
 }
 
 // Configure the HTTP request pipeline.

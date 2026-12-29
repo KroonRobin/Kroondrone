@@ -29,6 +29,9 @@ public class Post
     [StringLength(260)]
     public string? CoverImagePath { get; set; }
 
+    // true = a service on /services, false = a project on /projecten
+    public bool IsService { get; set; }
+
     // false = draft, not visible on the site
     public bool IsPublished { get; set; }
 

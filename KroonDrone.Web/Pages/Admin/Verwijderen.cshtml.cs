@@ -14,7 +14,8 @@ public class VerwijderenModel(AppDbContext db, PhotoStore photos) : PageModel
     public async Task<IActionResult> OnGetAsync(int id)
     {
         var post = await db.Posts.FindAsync(id);
-        if (post is null) return NotFound();
+        // A service can't be deleted
+        if (post is null || post.IsService) return NotFound();
 
         Post = post;
         return Page();
@@ -24,7 +25,8 @@ public class VerwijderenModel(AppDbContext db, PhotoStore photos) : PageModel
     public async Task<IActionResult> OnPostAsync(int id)
     {
         var post = await db.Posts.FindAsync(id);
-        if (post is null) return NotFound();
+        // A service can't be deleted
+        if (post is null || post.IsService) return NotFound();
 
         db.Posts.Remove(post);
         await db.SaveChangesAsync();
