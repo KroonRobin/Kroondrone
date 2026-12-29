@@ -15,7 +15,7 @@ public class ProjectModel(AppDbContext db) : PageModel
     {
         var post = await db.Posts
             .AsNoTracking()
-            .FirstOrDefaultAsync(p => p.Slug == slug && p.IsPublished);
+            .FirstOrDefaultAsync(p => p.Slug == slug && p.IsPublished && !p.IsService);
 
         // Unknown post or a draft: 404
         if (post is null) return NotFound();

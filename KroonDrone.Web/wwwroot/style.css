@@ -289,7 +289,6 @@
 }
 .service-card img { width: 100%; height: 170px; object-fit: cover; display: block; }
 .service-card-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; }
-.service-num { font-family: 'Space Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; color: #8A6A3B; }
 .service-card h2 {
   margin: 0;
   font-family: 'Space Grotesk', sans-serif;
@@ -639,6 +638,27 @@ button.btn-gold {
     border-radius: 10px;
 }
 
+/* Links between the two areas of the admin pages */
+.admin-menu { 
+    display: flex; 
+    gap: 24px; 
+    border-bottom: 1px solid #E6E0D6; 
+}
+.admin-menu a { 
+    padding: 0 0 12px; 
+    color: #4A4A4A; 
+    font-weight: 600; 
+    text-decoration: none; 
+    border-bottom: 3px solid transparent; 
+}
+.admin-menu a:hover { 
+    color: #8A6A3B; 
+}
+.admin-menu a[aria-current="page"] { 
+    color: #6B5130; 
+    border-color: #8A6A3B; 
+}
+
 /* Footer */
 .footer-normal{
   margin-top: auto;
@@ -667,8 +687,59 @@ button.btn-gold {
   margin-bottom: 10px;
 }
 
+.footer-link {
+    color: white;
+    text-decoration: none;
+}
+
 /* contact buttons only exist in the mobile menu */
 .menu-contact { display: none; }
+
+/* Page of one service: text on the left, contact and the other services on the right */
+.service-layout {
+  width: 100%;
+  max-width: 1150px;
+  margin: 40px auto 50px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+.service-side { display: flex; flex-direction: column; gap: 24px; }
+.side-contact {
+  padding: 28px;
+  border-radius: 16px;
+  background: #1C1A17;
+  color: #fff;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+.side-contact h2,
+.side-services h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; line-height: 1.25; }
+.side-contact h2 { color: #E2C08A; }
+.side-contact p { margin: 10px 0 18px; font-size: 0.95rem; line-height: 1.6; }
+.side-contact .btn-gold { display: inline-block; margin: 0; }
+.side-services { display: flex; flex-direction: column; gap: 14px; }
+.side-services h2 { color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
+.service-mini {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  color: #141414;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.service-mini img { display: block; width: 100%; height: 90px; object-fit: cover; }
+.service-mini span { display: block; padding: 12px 16px; overflow-wrap: anywhere; }
+.service-mini:hover { color: #8A6A3B; }
+
+/* On small screens the side column goes below the text */
+@media (max-width: 900px) {
+  .service-layout { grid-template-columns: minmax(0, 1fr); }
+  .service-mini { display: flex; align-items: center; }
+  .service-mini img { width: 110px; height: 76px; flex-shrink: 0; }
+}
 
 /* Responsiveness */
 @media (max-width: 768px) {

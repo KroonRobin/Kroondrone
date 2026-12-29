@@ -14,7 +14,7 @@ public class ProjectenModel(AppDbContext db) : PageModel
     {
         Posts = await db.Posts
             .AsNoTracking()
-            .Where(p => p.IsPublished)
+            .Where(p => p.IsPublished && !p.IsService)
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync();
     }

@@ -18,6 +18,14 @@ public class BewerkenModel(AppDbContext db, PhotoStore photos) : PageModel
     // No id in the URL = a new post
     [BindProperty(SupportsGet = true)]
     public int? Id { get; set; }
+
+
+    // true = a service, false = a project. Always read from the database, never from the form
+    public bool IsService { get; private set; }
+
+    // The list to go back to
+    public string ListPage => IsService ? "/Admin/Services" : "/Admin/Index";
+
     // The chosen file, empty when no new photo was picked
     [BindProperty]
     public IFormFile? Photo { get; set; }
@@ -40,6 +48,7 @@ public class BewerkenModel(AppDbContext db, PhotoStore photos) : PageModel
         if (post is null) return NotFound();
 
         CurrentPhoto = post.CoverImagePath;
+        IsService = post.IsService;
 
         Input = new PostInput
         {
@@ -58,6 +67,7 @@ public class BewerkenModel(AppDbContext db, PhotoStore photos) : PageModel
         var post = Id is null ? new Post() : await db.Posts.FindAsync(Id);
         if (post is null) return NotFound();
         CurrentPhoto = post.CoverImagePath;
+        IsService = post.IsService;
 
         if (Photo?.Length > PhotoStore.MaxBytes)
             ModelState.AddModelError("Photo", "De foto mag maximaal 25 MB zijn.");
@@ -93,7 +103,8 @@ public class BewerkenModel(AppDbContext db, PhotoStore photos) : PageModel
         post.Summary = Input.Summary;
         post.Tags = Input.Tags;
         post.BodyMarkdown = Input.BodyMarkdown;
-        post.IsPublished = Input.IsPublished;
+        // A service is always visible, whatever the form sends
+        post.IsPublished = post.IsService || Input.IsPublished;
         post.UpdatedAt = DateTime.UtcNow;
         if (newPhoto is not null || RemovePhoto) post.CoverImagePath = newPhoto;
         await db.SaveChangesAsync();
@@ -102,7 +113,7 @@ public class BewerkenModel(AppDbContext db, PhotoStore photos) : PageModel
         if (post.CoverImagePath != CurrentPhoto) photos.Delete(CurrentPhoto);
 
         TempData["Message"] = $"\"{post.Title}\" is opgeslagen.";
-        return RedirectToPage("/Admin/Index");
+        return RedirectToPage(ListPage);
     }
 
     // The button "Voorbeeld": shows the text and photo, saves nothing
@@ -110,6 +121,7 @@ public class BewerkenModel(AppDbContext db, PhotoStore photos) : PageModel
     {
         var post = Id is null ? new Post() : await db.Posts.FindAsync(Id);
         if (post is null) return NotFound();
+        IsService = post.IsService;
 
         // Start with the photo the post has now, unless it will be removed
         if (!RemovePhoto) PreviewPhoto = post.CoverImagePath;

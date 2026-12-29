@@ -1,50 +1,27 @@
 @page
+@model ServicesModel
+@inject PostText PostText
 @{
     ViewData["Title"] = "Services | Kroon Drone";
     ViewData["Description"] = "Dronevideo, luchtfotografie, drone-inspecties en thermografische inspecties. Ontdek wat Kroon Drone voor uw project kan doen.";
 }
 
 <div class="informatie-container">
-  <p class="eyebrow">Diensten</p>
-  <h1 class="informatie-h1">Onze services</h1>
-  <p class="informatie-p">Wat ik voor u kan betekenen</p>
+    <p class="eyebrow">Diensten</p>
+    <h1 class="informatie-h1">Onze services</h1>
+    <p class="informatie-p">Wat ik voor u kan betekenen</p>
 </div>
 
-  <div class="service-grid">
-    <article class="service-card">
-      <img src="~/images/drone-image.webp" alt="Drone in de lucht" width="1500" height="1000">
-      <div class="service-card-body">
-        <span class="service-num">01</span>
-        <h2>Professionele dronevideo</h2>
-        <p>Dynamische luchtbeelden van bedrijfspanden, bouwprojecten en evenementen, voor websites, social media en presentaties.</p>
-        <a class="read-more" asp-page="/Contact">Lees meer →</a>
-      </div>
-    </article>
-    <article class="service-card">
-      <img src="~/images/drone-image.webp" alt="Drone in de lucht" width="1500" height="1000">
-      <div class="service-card-body">
-        <span class="service-num">02</span>
-        <h2>Luchtfotografie</h2>
-        <p>Een locatie vanuit de lucht bekijken geeft vaak een compleet ander beeld dan fotografie vanaf de grond.</p>
-        <a class="read-more" asp-page="/Contact">Lees meer →</a>
-      </div>
-    </article>
-    <article class="service-card">
-      <img src="~/images/drone-image.webp" alt="Drone in de lucht" width="1500" height="1000">
-      <div class="service-card-body">
-        <span class="service-num">03</span>
-        <h2>Drone Inspecties</h2>
-        <p>Sommige locaties zijn lastig, tijdrovend of risicovol om vanaf de grond te inspecteren. Met een drone kunnen moeilijk...</p>
-        <a class="read-more" asp-page="/Contact">Lees meer →</a>
-      </div>
-    </article>
-    <article class="service-card">
-      <img src="~/images/drone-image.webp" alt="Drone in de lucht" width="1500" height="1000">
-      <div class="service-card-body">
-        <span class="service-num">04</span>
-        <h2>Thermografische Inspecties</h2>
-        <p>Met een warmtebeeldcamera kan een drone temperatuurverschillen zichtbaar maken die met het blote oog niet te zien zijn.</p>
-        <a class="read-more" asp-page="/Contact">Lees meer →</a>
-      </div>
-    </article>
-  </div>
+<div class="service-grid">
+    @foreach (var service in Model.Items)
+    {
+        <article class="service-card">
+            <img src="@(service.CoverImagePath ?? "/images/drone-image.webp")" alt="" loading="lazy">
+            <div class="service-card-body">
+                <h2>@service.Title</h2>
+                <p>@PostText.Excerpt(service)</p>
+                <a class="read-more" asp-page="/Service" asp-route-slug="@service.Slug" aria-label="Lees meer over @service.Title">Lees meer →</a>
+            </div>
+        </article>
+    }
+</div>
